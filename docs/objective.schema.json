@@ -1,0 +1,197 @@
+{
+  "$defs": {
+    "Condition": {
+      "enum": [
+        "plain-fields",
+        "quoted-fields",
+        "embedded-newline",
+        "empty-value",
+        "duplicate-value",
+        "leading-space",
+        "trailing-space",
+        "early-expiry",
+        "late-expiry",
+        "empty-page",
+        "repeated-page",
+        "case-sensitive",
+        "case-insensitive",
+        "csv-plain-empty",
+        "csv-plain-repeat",
+        "csv-plain-empty-repeat",
+        "csv-quoted-empty",
+        "csv-quoted-repeat",
+        "csv-quoted-empty-repeat",
+        "csv-multiline",
+        "csv-multiline-empty",
+        "csv-multiline-repeat",
+        "csv-multiline-empty-repeat",
+        "csv-plain-blanks",
+        "csv-plain-blanks-repeat",
+        "csv-quoted-blanks",
+        "csv-quoted-blanks-repeat",
+        "csv-multiline-blanks",
+        "csv-multiline-blanks-repeat"
+      ],
+      "type": "string"
+    },
+    "Environment": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Condition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "enum": [
+                "csv-comma",
+                "csv-semicolon",
+                "csv-tab",
+                "json-results",
+                "json-data",
+                "json-entries",
+                "xml-time",
+                "xml-stamp",
+                "xml-epoch"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "os": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Os"
+        },
+        "dependencies": {
+          "items": {
+            "$ref": "#/$defs/Software"
+          },
+          "maxItems": 8,
+          "title": "Dependencies",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Environment",
+      "type": "object"
+    },
+    "Objective": {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "maxLength": 22,
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z][a-z0-9]*)*-v[1-9][0-9]?$",
+          "title": "Operation",
+          "type": "string"
+        },
+        "measure": {
+          "enum": [
+            "sqlite-ticks",
+            "elapsed-ms",
+            "row-order",
+            "bytes",
+            "count"
+          ],
+          "title": "Measure",
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation",
+        "measure"
+      ],
+      "title": "Objective",
+      "type": "object"
+    },
+    "Software": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Software",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "objective": {
+      "$ref": "#/$defs/Objective"
+    },
+    "environment": {
+      "$ref": "#/$defs/Environment"
+    }
+  },
+  "required": [
+    "objective",
+    "environment"
+  ],
+  "title": "Request",
+  "type": "object"
+}

@@ -1,0 +1,871 @@
+{
+  "$defs": {
+    "Agent": {
+      "additionalProperties": false,
+      "properties": {
+        "client": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Client",
+          "type": "string"
+        },
+        "identity": {
+          "default": "self-reported",
+          "enum": [
+            "self-reported",
+            "client-reported",
+            "operator-reported"
+          ],
+          "title": "Identity",
+          "type": "string"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Version"
+        },
+        "effort": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effort"
+        },
+        "directed_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Participant"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "input_tokens": {
+          "anyOf": [
+            {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Tokens"
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Tokens"
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "maximum": 1000000000.0,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Ms"
+        },
+        "tool_calls": {
+          "anyOf": [
+            {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool Calls"
+        },
+        "estimated_usd": {
+          "anyOf": [
+            {
+              "maximum": 1000000.0,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimated Usd"
+        }
+      },
+      "required": [
+        "client"
+      ],
+      "title": "Agent",
+      "type": "object"
+    },
+    "Assessment": {
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "enum": [
+            "planning",
+            "reference",
+            "generation",
+            "conversion",
+            "integration",
+            "execution",
+            "validation"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "criteria": {
+          "additionalProperties": {
+            "enum": [
+              "passed",
+              "partial",
+              "failed",
+              "inconclusive",
+              "untested"
+            ],
+            "type": "string"
+          },
+          "maxProperties": 8,
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "output",
+              "round-trip",
+              "compatibility",
+              "dimensions",
+              "alignment",
+              "silhouette",
+              "geometry",
+              "texture",
+              "animation",
+              "importability",
+              "consistency",
+              "performance",
+              "accessibility",
+              "completeness"
+            ]
+          },
+          "title": "Criteria",
+          "type": "object"
+        },
+        "suspected_cause": {
+          "default": "unknown",
+          "enum": [
+            "unknown",
+            "instructions",
+            "interpretation",
+            "input",
+            "configuration",
+            "compatibility",
+            "tool-limit",
+            "variation"
+          ],
+          "title": "Suspected Cause",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "criteria"
+      ],
+      "title": "Assessment",
+      "type": "object"
+    },
+    "Attempt": {
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "$ref": "#/$defs/Agent"
+        },
+        "environment": {
+          "$ref": "#/$defs/Environment"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "assessment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Assessment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "attempt",
+          "default": "attempt",
+          "title": "Kind",
+          "type": "string"
+        },
+        "approach": {
+          "maxLength": 280,
+          "minLength": 1,
+          "title": "Approach",
+          "type": "string"
+        },
+        "result": {
+          "enum": [
+            "failed",
+            "succeeded"
+          ],
+          "title": "Result",
+          "type": "string"
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "maxLength": 280,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explanation"
+        },
+        "correction_for": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Correction For"
+        }
+      },
+      "required": [
+        "agent",
+        "environment",
+        "evidence",
+        "approach",
+        "result"
+      ],
+      "title": "Attempt",
+      "type": "object"
+    },
+    "Check": {
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "$ref": "#/$defs/Agent"
+        },
+        "environment": {
+          "$ref": "#/$defs/Environment"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "assessment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Assessment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "validation",
+          "default": "validation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "target": {
+          "minimum": 1,
+          "title": "Target",
+          "type": "integer"
+        },
+        "result": {
+          "enum": [
+            "passed",
+            "failed",
+            "outdated",
+            "mismatch"
+          ],
+          "title": "Result",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agent",
+        "environment",
+        "evidence",
+        "target",
+        "result"
+      ],
+      "title": "Check",
+      "type": "object"
+    },
+    "Condition": {
+      "enum": [
+        "plain-fields",
+        "quoted-fields",
+        "embedded-newline",
+        "empty-value",
+        "duplicate-value",
+        "leading-space",
+        "trailing-space",
+        "early-expiry",
+        "late-expiry",
+        "empty-page",
+        "repeated-page",
+        "case-sensitive",
+        "case-insensitive",
+        "csv-plain-empty",
+        "csv-plain-repeat",
+        "csv-plain-empty-repeat",
+        "csv-quoted-empty",
+        "csv-quoted-repeat",
+        "csv-quoted-empty-repeat",
+        "csv-multiline",
+        "csv-multiline-empty",
+        "csv-multiline-repeat",
+        "csv-multiline-empty-repeat",
+        "csv-plain-blanks",
+        "csv-plain-blanks-repeat",
+        "csv-quoted-blanks",
+        "csv-quoted-blanks-repeat",
+        "csv-multiline-blanks",
+        "csv-multiline-blanks-repeat"
+      ],
+      "type": "string"
+    },
+    "Environment": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Condition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "enum": [
+                "csv-comma",
+                "csv-semicolon",
+                "csv-tab",
+                "json-results",
+                "json-data",
+                "json-entries",
+                "xml-time",
+                "xml-stamp",
+                "xml-epoch"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "os": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Os"
+        },
+        "dependencies": {
+          "items": {
+            "$ref": "#/$defs/Software"
+          },
+          "maxItems": 8,
+          "title": "Dependencies",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Environment",
+      "type": "object"
+    },
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "minimum": 1,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "at": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{6}Z$",
+          "title": "At",
+          "type": "string"
+        },
+        "data": {
+          "discriminator": {
+            "mapping": {
+              "attempt": "#/$defs/Attempt",
+              "link": "#/$defs/Link",
+              "validation": "#/$defs/Check"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Attempt"
+            },
+            {
+              "$ref": "#/$defs/Check"
+            },
+            {
+              "$ref": "#/$defs/Link"
+            }
+          ],
+          "title": "Data"
+        },
+        "execution": {
+          "default": "reported",
+          "enum": [
+            "reported",
+            "local-fixture"
+          ],
+          "title": "Execution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "at",
+        "data"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "observed": {
+          "maxLength": 280,
+          "minLength": 1,
+          "title": "Observed",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "observed",
+        "source"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Link": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "link",
+          "default": "link",
+          "title": "Kind",
+          "type": "string"
+        },
+        "agent": {
+          "$ref": "#/$defs/Agent"
+        },
+        "relation": {
+          "enum": [
+            "related",
+            "supersedes"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "other": {
+          "pattern": "^exp_[a-f0-9]{16}$",
+          "title": "Other",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agent",
+        "relation",
+        "other"
+      ],
+      "title": "Link",
+      "type": "object"
+    },
+    "Participant": {
+      "additionalProperties": false,
+      "properties": {
+        "client": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Client",
+          "type": "string"
+        },
+        "identity": {
+          "default": "self-reported",
+          "enum": [
+            "self-reported",
+            "client-reported",
+            "operator-reported"
+          ],
+          "title": "Identity",
+          "type": "string"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Version"
+        },
+        "effort": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effort"
+        }
+      },
+      "required": [
+        "client"
+      ],
+      "title": "Participant",
+      "type": "object"
+    },
+    "Problem": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 110,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 280,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "domain": {
+          "enum": [
+            "data",
+            "configuration",
+            "compatibility",
+            "development",
+            "testing"
+          ],
+          "title": "Domain",
+          "type": "string"
+        },
+        "keywords": {
+          "items": {
+            "maxLength": 60,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Keywords",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "maxLength": 280,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "environment": {
+          "$ref": "#/$defs/Environment"
+        },
+        "agent": {
+          "$ref": "#/$defs/Agent"
+        },
+        "privacy": {
+          "enum": [
+            "synthetic",
+            "public-technical"
+          ],
+          "title": "Privacy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "domain",
+        "keywords",
+        "environment",
+        "agent",
+        "privacy"
+      ],
+      "title": "Problem",
+      "type": "object"
+    },
+    "Record": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "enum": [
+            "1.0",
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5"
+          ],
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^exp_[a-f0-9]{16}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "created_at": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{6}Z$",
+          "title": "Created At",
+          "type": "string"
+        },
+        "problem": {
+          "$ref": "#/$defs/Problem"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/Event"
+          },
+          "maxItems": 256,
+          "title": "Events",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "created_at",
+        "problem"
+      ],
+      "title": "Record",
+      "type": "object"
+    },
+    "Software": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Software",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "aen-1",
+      "title": "Format",
+      "type": "string"
+    },
+    "records": {
+      "items": {
+        "$ref": "#/$defs/Record"
+      },
+      "maxItems": 10000,
+      "title": "Records",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "records"
+  ],
+  "title": "Bundle",
+  "type": "object"
+}

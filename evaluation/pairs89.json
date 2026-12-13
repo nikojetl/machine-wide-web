@@ -1,0 +1,82 @@
+[
+  [
+    "CSV to JSON",
+    "Serialize comma separated rows as object records",
+    "Tabular export",
+    "Object array from a spreadsheet",
+    "Build named properties from a delimited table",
+    "JSON to CSV",
+    "CSV to TSV",
+    "Change field separators in each row"
+  ],
+  [
+    "Markdown to HTML",
+    "Render a Markdown document into web markup",
+    "Web page from lightweight markup",
+    "Turn formatted notes into a web page",
+    "Publish text with headings as browser content",
+    "HTML to Markdown",
+    "Markdown to plain text",
+    "Strip heading markers and formatting from text"
+  ],
+  [
+    "PNG to WebP",
+    "Encode a lossless bitmap as a smaller WebP image",
+    "Compress a PNG picture for WebP",
+    "Make WebP photos from portable network graphics",
+    "Shrink the bitmap for modern browsers",
+    "WebP to PNG",
+    "PNG to JPEG",
+    "Encode a bitmap as a JPEG photo"
+  ],
+  [
+    "Meters to feet",
+    "Express metric length measurements in imperial feet",
+    "Imperial length from metric distances",
+    "How many feet are in a metre",
+    "Calculate imperial units of distance from a metric reading",
+    "Feet to meters",
+    "Meters to yards",
+    "Report the length in imperial yards"
+  ],
+  [
+    "UTC to local time",
+    "Apply the configured time zone offset to a UTC reading",
+    "Show the wall clock for a universal timestamp",
+    "Display my regional hour given GMT",
+    "Apply the regional offset when printing the hour",
+    "Local time to UTC",
+    "UTC to Unix seconds",
+    "Count epoch seconds from a UTC reading"
+  ],
+  [
+    "YAML to TOML",
+    "Write a YAML configuration in TOML syntax",
+    "TOML export of YAML settings",
+    "Reformat a YAML file for a TOML reader",
+    "Serialize indentation based settings as TOML tables",
+    "TOML to YAML",
+    "YAML to XML",
+    "Write indentation based configuration as tagged elements"
+  ],
+  [
+    "Unicode to Base64",
+    "Represent a text string as Base64 characters",
+    "Binary safe encoding for a Unicode message",
+    "How can I Base64 encode text",
+    "Prepare international text for an ASCII channel with Base64",
+    "Base64 to Unicode",
+    "Unicode to hexadecimal",
+    "Represent the text as hexadecimal digits"
+  ],
+  [
+    "Degrees to radians",
+    "Calculate an angle in radians given degrees",
+    "Circular measure from ordinary angle units",
+    "How many radians for this degree reading",
+    "Change an angular measurement for a trigonometric routine",
+    "Radians to degrees",
+    "Degrees to turns",
+    "Calculate the number of complete rotations"
+  ]
+]

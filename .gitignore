@@ -1,0 +1,15 @@
+*.nosync/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+*.db-*
+.env*
+.DS_Store
+.ruff_cache/
+.venv/
+exports/
+backups/
+*.log
+*.pem
+*.key

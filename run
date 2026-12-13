@@ -1,0 +1,46 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+umask 077
+export PYTHONDONTWRITEBYTECODE=1
+export UV_PROJECT_ENVIRONMENT=.runtime.nosync
+export TIKTOKEN_CACHE_DIR="$PWD/data.nosync/tokenizer"
+py="$UV_PROJECT_ENVIRONMENT/bin/python"
+if [ "${1:-}" = setup ]; then
+  runtime="${AEN_PYTHON:-3.14}"
+  case "$runtime" in
+    3.12|3.13|3.14) ;;
+    *) echo 'Select Python 3.12, 3.13 or 3.14' >&2; exit 1 ;;
+  esac
+  case "${2:-}" in
+    "") exec uv sync --locked --no-cache --python "$runtime" ;;
+    --evaluation)
+      uv sync --locked --no-cache --python "$runtime" --group evaluation
+      exec "$py" -c 'import tiktoken; print("Cached", tiktoken.get_encoding("o200k_base").name)' ;;
+    *) echo 'Use setup or setup --evaluation' >&2; exit 1 ;;
+  esac
+fi
+if [ ! -x "$py" ]; then echo 'Run ./run setup first' >&2; exit 1; fi
+case "${1:-}" in
+  recover-copy) shift; exec "$py" -m aen.recovery "$@" ;;
+  self-check) exec "$py" -m evaluation.readiness93 ;;
+  test) exec "$py" -m unittest discover -v ;;
+  lookup-study) shift; exec "$py" -m evaluation.selective84 "$@" ;;
+  seed-lab) shift; exec "$py" -m examples.seed_lab "$@" ;;
+  transfer-replay) shift; exec "$py" -m examples.transfer "$@" ;;
+  joint-replay) exec "$py" -m examples.joint ;;
+  coverage-study) shift; exec "$py" -m evaluation.coverage91 "$@" ;;
+  workflow-study) shift; exec "$py" -m evaluation.session90 "$@" ;;
+  workflow-replay) shift; exec "$py" -m examples.workflow "$@" ;;
+  duplicate-study) shift; exec "$py" -m evaluation.pairs89 "$@" ;;
+  intake-replay) exec "$py" -m examples.intake ;;
+  intake-study) shift; exec "$py" -m evaluation.intake88 "$@" ;;
+  recheck) shift; exec "$py" -m examples.recheck "$@" ;;
+  privacy) exec "$py" -m evaluation.privacy5 ;;
+  startup-replay) shift; exec "$py" -m evaluation.startup81 "$@" ;;
+  load-check) shift; exec "$py" -m evaluation.load81 "$@" ;;
+  lookup-batch) shift; exec "$py" -m aen.batch_lookup "$@" ;;
+  init|doctor|backup|upgrade-copy) exec "$py" -m aen.operations "$@" ;;
+  review) shift; exec "$py" -m aen.review_cli "$@" ;;
+  *) exec "$py" -m aen "$@" ;;
+esac
